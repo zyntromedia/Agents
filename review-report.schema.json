@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DolaAI Review Report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "repository",
+    "pull_number",
+    "status",
+    "summary",
+    "findings",
+    "errors"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "repository": {
+      "type": "string"
+    },
+    "pull_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "failed"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "agents",
+        "findings",
+        "errors",
+        "severity"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "agent",
+          "rule_id",
+          "title",
+          "description",
+          "severity"
+        ]
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
